@@ -34,15 +34,6 @@ export function drawBattle(ctx, battle, run, opts = {}) {
   ctx.fillStyle = PALETTE.backdrop;
   ctx.fillRect(0, 0, W, 720);
 
-  // The run chip: gold and floor, visible in the fight too.
-  ctx.textAlign = 'left';
-  ctx.fillStyle = PALETTE.brassBright;
-  ctx.font = `700 14px ${FONT}`;
-  ctx.fillText(`${run.gold} gold · floor ${run.floor + 1}/12`, 30, 90);
-  ctx.fillStyle = PALETTE.muted;
-  ctx.font = `500 11px ${FONT}`;
-  ctx.fillText(`deck ${run.deck.length} cards · D to view`, 30, 110);
-
   // Night-sky rings: the Orrery's shell behind the fight.
   ctx.save();
   ctx.strokeStyle = 'rgba(201,151,74,0.12)';
@@ -58,9 +49,6 @@ export function drawBattle(ctx, battle, run, opts = {}) {
   ctx.fillStyle = PALETTE.brassBright;
   ctx.font = `700 15px ${FONT}`;
   ctx.fillText(`TURN ${battle.turn}`, 640, 84);
-  ctx.fillStyle = PALETTE.muted;
-  ctx.font = `500 11px ${FONT}`;
-  ctx.fillText('1-9 play a card · click a card then an enemy to aim · E ends the turn', 640, 104);
   drawEnemies(ctx, battle);
   drawPlayer(ctx, battle, run);
   drawFloats(ctx, battle);
@@ -116,19 +104,14 @@ function drawEnemies(ctx, battle) {
       ctx.fillText(`⛨ ${enemy.block}`, x, y + 118);
     }
 
-    // Statuses as chips: coloured, counted, readable at a glance.
-    const chips = Object.entries(enemy.statuses).filter(([, v]) => v > 0);
-    chips.forEach(([key, value], ci) => {
-      const cx = x - (chips.length - 1) * 34 + ci * 68;
-      ctx.fillStyle = PALETTE.panel;
-      ctx.fillRect(cx - 32, y + 128, 64, 20);
-      ctx.strokeStyle = STATUS_DEFS[key]?.good ? PALETTE.good : PALETTE.danger;
-      ctx.strokeRect(cx - 31.5, y + 128.5, 63, 19);
-      ctx.fillStyle = PALETTE.text;
-      ctx.font = `700 11px ${FONT}`;
+    // Statuses: one clear line, coloured by side.
+    const labels = statusLabels(enemy.statuses);
+    if (labels.length) {
+      ctx.fillStyle = PALETTE.frost;
+      ctx.font = `600 12px ${FONT}`;
       ctx.textAlign = 'center';
-      ctx.fillText(`${STATUS_DEFS[key]?.label ?? key} ${value}`, cx, y + 141);
-    });
+      ctx.fillText(labels.join(' · '), x, y + 138);
+    }
 
     // The intent bubble: what this enemy does next, readable before the hit.
     drawIntent(ctx, intentFor(enemy), x, y - 96 * scale);
@@ -138,13 +121,11 @@ function drawEnemies(ctx, battle) {
 /** Intent: a brass bubble with the glyph and the number. */
 function drawIntent(ctx, intent, x, y) {
   ctx.save();
-  ctx.beginPath();
-  ctx.arc(x, y, 34, 0, Math.PI * 2);
   ctx.fillStyle = 'rgba(18,24,40,0.95)';
-  ctx.fill();
+  ctx.fillRect(x - 62, y - 17, 124, 34);
   ctx.strokeStyle = PALETTE.brass;
   ctx.lineWidth = 2;
-  ctx.stroke();
+  ctx.strokeRect(x - 61, y - 16, 122, 32);
   const phrase = {
     attack: `Strike ${intent.value}`,
     block: `Plating ${intent.value}`,
@@ -152,10 +133,11 @@ function drawIntent(ctx, intent, x, y) {
     buff: `Charge +${intent.value * 2}`,
   }[intent.kind] ?? intent.kind;
   ctx.fillStyle = PALETTE.brassBright;
-  ctx.font = `700 11px ${FONT}`;
+  ctx.font = `700 13px ${FONT}`;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.fillText(phrase, x, y);
+  ctx.textBaseline = 'alphabetic';
   ctx.restore();
 }
 
@@ -559,10 +541,10 @@ function drawEndTurn(ctx, battle, opts) {
 
 function drawLog(ctx, battle) {
   ctx.textAlign = 'left';
-  ctx.fillStyle = PALETTE.muted;
+  ctx.fillStyle = PALETTE.parchmentDim;
   ctx.font = `500 12px ${FONT}`;
-  const last = battle.log.slice(-3);
-  last.forEach((line, i) => ctx.fillText(line, 30, 120 + i * 17));
+  const last = battle.log.slice(-2);
+  last.forEach((line, i) => ctx.fillText(line, 30, 150 + i * 18));
 }
 
 /** The relics the cartographer carries, drawn low-left under the piles. */
