@@ -243,10 +243,10 @@ function title(ctx, big, small) {
   ctx.textAlign = 'center';
   ctx.fillStyle = PALETTE.brassBright;
   ctx.font = `700 30px ${FONT}`;
-  ctx.fillText(big, 640, 64);
+  ctx.fillText(big, 640, 118);
   ctx.fillStyle = PALETTE.muted;
   ctx.font = `italic 14px ${FONT}`;
-  ctx.fillText(small, 640, 92);
+  ctx.fillText(small, 640, 146);
 }
 
 function sideNote(ctx, lines, x, y) {

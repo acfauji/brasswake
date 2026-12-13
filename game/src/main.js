@@ -332,7 +332,6 @@ function drawScreen(ctx, p) {
     }
     return;
   }
-  drawHud(ctx, run);
   if (screen === 'map') drawMap(ctx, run);
   else if (screen === 'reward' && reward) drawReward(ctx, run, reward);
   else if (screen === 'shop' && shop) drawShop(ctx, run, shop);
@@ -341,6 +340,8 @@ function drawScreen(ctx, p) {
   else if (screen === 'remove') drawRemove(ctx);
   else if (screen === 'victory') drawVictory(ctx, run);
   else if (screen === 'gameover') drawGameOver(ctx, run);
+  // The band paints last: the screens fill their background and the band sits on top.
+  drawHud(ctx, run);
 }
 
 function gridRect(i) {

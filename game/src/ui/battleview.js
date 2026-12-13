@@ -44,7 +44,7 @@ export function drawBattle(ctx, battle, run, opts = {}) {
   ctx.restore();
 
   drawEnemies(ctx, battle);
-  drawPlayer(ctx, battle);
+  drawPlayer(ctx, battle, run);
   drawFloats(ctx, battle);
   drawHand(ctx, battle, opts);
   drawPiles(ctx, battle);
@@ -255,9 +255,22 @@ function drawSilhouette(ctx, style, x, y, scale) {
   ctx.restore();
 }
 
-function drawPlayer(ctx, battle) {
+function drawPlayer(ctx, battle, run) {
   const x = 250;
   const y = 300;
+  // Health first: a run you cannot see is a run you cannot plan.
+  const bw = 150;
+  const frac = Math.max(0, run.hp / run.maxHp);
+  ctx.fillStyle = '#241f14';
+  ctx.fillRect(x - bw / 2, y + 120, bw, 14);
+  ctx.fillStyle = frac < 0.3 ? PALETTE.hpLow : PALETTE.good;
+  ctx.fillRect(x - bw / 2, y + 120, bw * frac, 14);
+  ctx.strokeStyle = PALETTE.brass;
+  ctx.strokeRect(x - bw / 2 - 0.5, y + 119.5, bw + 1, 15);
+  ctx.fillStyle = PALETTE.text;
+  ctx.font = `700 12px ${FONT}`;
+  ctx.textAlign = 'center';
+  ctx.fillText(`${run.hp} / ${run.maxHp} HP`, x, y + 152);
   // The cartographer: a brass figure with a lantern staff.
   ctx.save();
   const glow = ctx.createRadialGradient(x, y, 8, x, y, 110);
