@@ -62,11 +62,20 @@ export function drawCard(ctx, card, x, y, opts = {}) {
   ctx.font = `italic 10px ${FONT}`;
   ctx.fillText(`${school.label}${card.exhaust ? ' · Exhaust' : ''}`, x + 10, top + h - 34);
 
-  // Text, wrapped, ink on parchment.
-  ctx.fillStyle = PALETTE.ink;
-  ctx.font = `500 12px ${FONT}`;
+  // Text, wrapped, with the game's keywords in their own colours.
+  ctx.font = `600 12px ${FONT}`;
   const lines = wrap(ctx, card.text, w - 20);
-  lines.forEach((line, i) => ctx.fillText(line, x + 10, top + 52 + i * 15));
+  const KEYWORDS = { Rust: '#a05a28', Block: '#3f6182', Momentum: '#a05a28', Fatigue: '#7a6a4a', Overwind: '#7a5aa0', Plating: '#3f6182', Exhaust: '#7a6a4a' };
+  lines.forEach((line, i) => {
+    let cx0 = x + 10;
+    for (const word of line.split(' ')) {
+      const clean = word.replace(/[^A-Za-z]/g, '');
+      const colour = KEYWORDS[clean];
+      ctx.fillStyle = colour ?? PALETTE.ink;
+      ctx.fillText(word, cx0, top + 52 + i * 15);
+      cx0 += ctx.measureText(word + ' ').width;
+    }
+  });
 
   // Upgrade gleam.
   if (card.upgraded) {

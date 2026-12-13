@@ -133,7 +133,10 @@ function applyOp(state, op, card) {
       const scorch = statusCount(target.statuses, 'scorch');
       const damage = scorch * 3;
       target.statuses.scorch = 0;
-      if (damage > 0) dealToEnemy(state, target, damage);
+      if (damage > 0) {
+        dealToEnemy(state, target, damage);
+        pushFloat(state, enemyX(state, target), 260, 'SHATTER!', '#c084f2');
+      }
       break;
     }
     case 'exhaustSelf':

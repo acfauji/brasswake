@@ -441,9 +441,12 @@ function drawFloats(ctx, battle) {
   ctx.textAlign = 'center';
   for (const f of battle.floats) {
     ctx.globalAlpha = Math.min(1, f.life);
+    ctx.font = `700 ${f.text.length > 4 ? 22 : 26}px ${FONT}`;
+    ctx.strokeStyle = 'rgba(6,8,14,0.9)';
+    ctx.lineWidth = 4;
+    ctx.strokeText(f.text, f.x, f.y - (1 - f.life) * 30);
     ctx.fillStyle = f.color;
-    ctx.font = `700 20px ${FONT}`;
-    ctx.fillText(f.text, f.x, f.y - (1 - f.life) * 26);
+    ctx.fillText(f.text, f.x, f.y - (1 - f.life) * 30);
   }
   ctx.globalAlpha = 1;
   for (const f of battle.floats) f.life -= 0.02;
@@ -540,7 +543,7 @@ function drawLog(ctx, battle) {
 
 /** The relics the cartographer carries, drawn low-left under the piles. */
 function drawRelicRow(ctx, run) {
-  let x = 150;
+  let x = 268;
   for (const id of run.relics) {
     ctx.beginPath();
     ctx.arc(x, 620, 12, 0, Math.PI * 2);
@@ -558,33 +561,72 @@ function drawRelicRow(ctx, run) {
   ctx.textBaseline = 'alphabetic';
 }
 
-/** The map rail: the climb beside the fight, this floor lit. */
+/** The climb, in a panel beside the fight: rooms, roads, this floor lit, the boss above. */
 function drawMapRail(ctx, run) {
-  const x = 1236;
-  ctx.save();
-  ctx.strokeStyle = 'rgba(201,151,74,0.5)';
+  const px = 1046;
+  const py = 96;
+  const pw = 216;
+  const ph = 296;
+  ctx.fillStyle = 'rgba(18,24,40,0.94)';
+  ctx.fillRect(px, py, pw, ph);
+  ctx.strokeStyle = PALETTE.panelEdge;
   ctx.lineWidth = 2;
-  ctx.beginPath();
-  ctx.moveTo(x, 92);
-  ctx.lineTo(x, 540);
-  ctx.stroke();
-  const floors = 12;
-  for (let f = 0; f < floors; f += 1) {
-    const y = 92 + (540 - 92) * (f / (floors - 1));
-    const current = f === run.floor;
-    const done = f < run.floor;
-    ctx.beginPath();
-    ctx.arc(x, y, current ? 9 : 6, 0, Math.PI * 2);
-    ctx.fillStyle = done ? 'rgba(201,151,74,0.35)' : current ? PALETTE.brassBright : PALETTE.panel;
-    ctx.fill();
-    ctx.strokeStyle = PALETTE.brass;
-    ctx.stroke();
-    if (f === floors - 1) {
-      ctx.fillStyle = PALETTE.brassBright;
-      ctx.font = `700 10px ${FONT}`;
-      ctx.textAlign = 'right';
-      ctx.fillText('boss', x - 14, y + 4);
+  ctx.strokeRect(px + 1, py + 1, pw - 2, ph - 2);
+  ctx.fillStyle = PALETTE.brassBright;
+  ctx.font = `700 12px ${FONT}`;
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'alphabetic';
+  ctx.fillText('THE CLIMB', px + 12, py + 20);
+  ctx.fillStyle = PALETTE.muted;
+  ctx.font = `500 10px ${FONT}`;
+  ctx.fillText('the Escapement ends the run', px + 12, py + 34);
+
+  const map = run.map;
+  const x0 = px + 40;
+  const x1 = px + pw - 40;
+  const y0 = py + 258;
+  const y1 = py + 52;
+  const rowY = (f) => y0 - ((y0 - y1) * f) / (map.floors.length - 1);
+  // Roads first.
+  for (let f = 0; f < map.floors.length - 1; f += 1) {
+    for (const node of map.floors[f]) {
+      for (const e of node.edges) {
+        const target = map.floors[f + 1][e];
+        const ax = x0 + ((x1 - x0) * node.index) / Math.max(1, map.floors[f].length - 1 || 1);
+        const bx = x0 + ((x1 - x0) * target.index) / Math.max(1, map.floors[f + 1].length - 1 || 1);
+        ctx.strokeStyle = 'rgba(224,180,110,0.85)';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(ax, rowY(f));
+        ctx.lineTo(bx, rowY(f + 1));
+        ctx.stroke();
+      }
     }
   }
-  ctx.restore();
+  // Rooms.
+  map.floors.forEach((nodes, f) => {
+    nodes.forEach((node, i) => {
+      const x = x0 + ((x1 - x0) * i) / Math.max(1, nodes.length - 1 || 1);
+      const y = rowY(f);
+      const current = f === run.floor;
+      ctx.beginPath();
+      ctx.arc(x, y, current ? 8 : 5.5, 0, Math.PI * 2);
+      ctx.fillStyle = node.type === 'boss' ? PALETTE.brassBright : current ? PALETTE.text : PALETTE.panel;
+      ctx.fill();
+      ctx.strokeStyle = PALETTE.brass;
+      ctx.stroke();
+      if (current) {
+        ctx.fillStyle = PALETTE.brassBright;
+        ctx.font = `700 10px ${FONT}`;
+        ctx.textAlign = 'center';
+        ctx.fillText('YOU', x, y - 12);
+      }
+      if (node.type === 'boss') {
+        ctx.fillStyle = PALETTE.brassBright;
+        ctx.font = `700 9px ${FONT}`;
+        ctx.textAlign = 'center';
+        ctx.fillText('ESCAPEMENT', x, y - 12);
+      }
+    });
+  });
 }
