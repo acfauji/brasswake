@@ -19,6 +19,7 @@ export function createBattle(deck, enemies, seedRandom) {
     discard: [],
     exhaust: [],
     log: [],
+    potions: [null, null],
     events: [],
     floats: [],
     done: null,          // 'win' | 'lose'

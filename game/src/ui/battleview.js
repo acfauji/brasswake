@@ -514,6 +514,29 @@ function drawEnergy(ctx, battle) {
   ctx.font = `500 10px ${FONT}`;
   ctx.fillText('ENERGY', x, y + 52);
   ctx.restore();
+
+  // The potion belt: two carried infusions, Q sips the first.
+  battle.potions?.forEach((id, i) => {
+    const bx = x + 66 + i * 46;
+    const by = y - 10;
+    ctx.beginPath();
+    ctx.arc(bx, by, 15, 0, Math.PI * 2);
+    ctx.fillStyle = id ? (POTIONS[id]?.color ?? PALETTE.panel) : '#1a2233';
+    ctx.fill();
+    ctx.strokeStyle = PALETTE.brass;
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.fillStyle = PALETTE.text;
+    ctx.font = `700 10px ${FONT}`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(id ? 'Q' : '—', bx, by + 1);
+    ctx.textBaseline = 'alphabetic';
+  });
+  ctx.fillStyle = PALETTE.muted;
+  ctx.font = `500 9px ${FONT}`;
+  ctx.textAlign = 'left';
+  ctx.fillText('Q: drink', x + 66, y + 34);
 }
 
 function drawEndTurn(ctx, battle, opts) {

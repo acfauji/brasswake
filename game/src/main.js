@@ -17,6 +17,7 @@ import { makeCard } from './cards/catalog.js';
 import { createRandom } from './random.js';
 import { relicOffers, hasRelic } from './relics/relics.js';
 import { stageShot } from './shots.js';
+import { drinkPotion, rollPotions } from './relics/potions.js';
 
 const params = new URLSearchParams(window.location.search);
 const seed = Number(params.get('seed') ?? 1) || 1;
@@ -51,6 +52,7 @@ function enterRoom(floor, index) {
   if (!run.visited.includes(`${floor}:${index}`)) run.visited.push(`${floor}:${index}`);
   if (roomType === 'battle' || roomType === 'elite' || roomType === 'boss') {
     battle = battleForRoom(run, roomType, createRandom(run.seed + floor * 31 + index));
+    battle.potions = rollPotions(createRandom(run.seed + floor * 7));
     screen = 'battle';
     selectedCard = -1;
     announce(`${roomType}: ${battle.enemies.map((e) => e.name).join(', ')}.`);
@@ -289,6 +291,7 @@ function frame() {
   if (screen === 'title' && (actions & ACTION_NEW_RUN || actions & ACTION_END_TURN)) startNewRun();
   if (screen === 'battle') {
     if (actions & ACTION_END_TURN) finishTurn();
+    if (actions & ACTION_SKIP && battle && !battle.done) drinkPotion(battle, 0);
     const digit = input.takeNumber();
     if (digit >= 0 && battle && !battle.done && canPlay(battle, digit)) playSelected(defaultTarget());
   }

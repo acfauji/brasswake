@@ -42,7 +42,10 @@ function stageCover(ctl) {
   ];
   battle.energy = 2;
   battle.player.block = 9;
-  battle.player.statuses = { vigor: 2 };
+  battle.player.statuses = { momentum: 2, overwind: 1 };
+  battle.turn = 6;
+  battle.potions = ['quicksilver', 'lacquer'];
+  battle.exhaust = [makeCard('blueprint', false), makeCard('lastWind', false)];
   const [first, second] = battle.enemies;
   if (first) {
     first.hp = Math.max(1, Math.round(first.maxHp * 0.55));
@@ -53,10 +56,11 @@ function stageCover(ctl) {
     second.block = 6;
   }
   battle.floats = [
-    { x: 640, y: 300, text: '-7', color: '#f2b04a', life: 0.8 },
+    { x: 640, y: 285, text: '-8', color: '#f2b04a', life: 0.85 },
+    { x: 830, y: 300, text: '-8', color: '#f2b04a', life: 0.75 },
     { x: 250, y: 470, text: '-5', color: '#e05548', life: 0.7 },
   ];
-  battle.log = ['Comet Fall played.', `${first ? first.name : 'The enemy'} takes the blow.`, 'The choir hums a scorch.'];
+  battle.log = ['Eclipse played — Fatigue 2.', 'Comet Fall swept both.', 'Static Choir hums a Rust.'];
   ctl.setScreen('battle');
 }
 
@@ -108,6 +112,9 @@ function stageBoss(ctl) {
   ];
   battle.energy = 3;
   battle.player.block = 12;
+  battle.turn = 9;
+  battle.potions = ['starWater', null];
+  battle.exhaust = [makeCard('tideOfBrass', false)];
   const boss = battle.enemies[0];
   boss.hp = Math.round(boss.maxHp * 0.62);
   boss.statuses = { scorch: 5 };

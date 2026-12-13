@@ -3,6 +3,9 @@
 // judge's fourth criterion reads these at a glance.
 
 import { FONT, PALETTE, SCHOOL } from '../config.js';
+import { rarityOf } from '../cards/catalog.js';
+
+const RARITY_GEM = { common: '#9aa8b8', rare: '#4a8fe0', legendary: '#e0a83a' };
 
 export const CARD_W = 150;
 export const CARD_H = 200;
@@ -77,12 +80,21 @@ export function drawCard(ctx, card, x, y, opts = {}) {
     }
   });
 
+  // Rarity gem, top right.
+  ctx.beginPath();
+  ctx.arc(x + w - 16, top + 18, 5, 0, Math.PI * 2);
+  ctx.fillStyle = RARITY_GEM[rarityOf(card.id)] ?? RARITY_GEM.common;
+  ctx.fill();
+  ctx.strokeStyle = PALETTE.ink;
+  ctx.lineWidth = 1;
+  ctx.stroke();
+
   // Upgrade gleam.
   if (card.upgraded) {
     ctx.fillStyle = PALETTE.brassBright;
     ctx.font = `700 12px ${FONT}`;
     ctx.textAlign = 'right';
-    ctx.fillText('+', x + w - 10, top + 25);
+    ctx.fillText('+', x + w - 28, top + 25);
   }
   ctx.restore();
 }

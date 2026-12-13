@@ -55,6 +55,21 @@ export const STARTER_DECK = [
 
 export const CODEX_COUNT = Object.keys(CARDS).length * 2; // base + upgraded variants
 
+/** Rarity: legendary cards are the run-shapers, rare the build-arounds, common the mortar. */
+export const RARITY = {
+  polaris: 'legendary', meterShower: 'legendary', wallOfCogs: 'rare', eventide: 'legendary',
+  detonate: 'rare', seventhStar: 'rare', cometFall: 'rare', bulwark: 'rare', tourbillon: 'rare',
+  aurora: 'rare', wideSwing: 'rare', eclipse: 'rare', chainLight: 'rare',
+};
+export function rarityOf(id) {
+  return RARITY[id] ?? 'common';
+}
+export const RARITY_COUNTS = (() => {
+  const counts = { common: 0, rare: 0, legendary: 0 };
+  for (const id of Object.keys(CARDS)) counts[rarityOf(id)] += 1;
+  return counts;
+})();
+
 /** A played card instance: the codex entry plus its upgrade state. */
 export function makeCard(id, upgraded = false) {
   const base = CARDS[id];
