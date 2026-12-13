@@ -15,6 +15,8 @@ export function createBattle(deck, enemies, seedRandom) {
     energyPerTurn: PLAYER.energy,
     turn: 1,
     hand: [],
+    synchrony: 0,
+    schoolPlays: {},
     draw: seedRandom.shuffle(deck.cards.map((c) => makeCard(c.id, c.upgraded))),
     discard: [],
     exhaust: [],
@@ -65,6 +67,13 @@ export function playCard(state, handIndex, targetIndex) {
   state.energy -= card.cost;
   state.hand.splice(handIndex, 1);
   state.targetIndex = targetIndex;
+  // Synchrony: repeat a school inside a turn and the Orrery winds — attacks gain its count.
+  state.schoolPlays[card.school] = (state.schoolPlays[card.school] ?? 0) + 1;
+  if (state.schoolPlays[card.school] === 2) {
+    state.synchrony += 1;
+    pushFloat(state, 190, 505, `SYNCHRONY ${state.synchrony}`, '#c084f2');
+    logEvent(state, `Synchrony winds to ${state.synchrony}.`);
+  }
 
   for (const op of card.ops) {
     applyOp(state, op, card);
@@ -154,7 +163,7 @@ export function enemyX(state, enemy) {
 }
 
 function dealToEnemy(state, enemy, raw) {
-  let damage = raw;
+  let damage = raw + (state.synchrony ?? 0);
   if (hasStatus(enemy.statuses, 'frail')) damage = Math.round(damage * 1.5);
   const absorbed = Math.min(enemy.block, damage);
   enemy.block -= absorbed;
@@ -220,6 +229,8 @@ export function endTurn(state) {
   }
 
   state.turn += 1;
+  state.synchrony = 0;
+  state.schoolPlays = {};
   state.player.block = 0; // Block falls at the start of the player's turn
   state.energy = state.energyPerTurn;
   drawCards(state, PLAYER.drawPerTurn);

@@ -496,6 +496,12 @@ function drawEnergy(ctx, battle) {
   ctx.fillStyle = PALETTE.muted;
   ctx.font = `500 10px ${FONT}`;
   ctx.fillText('ENERGY', x, y + 52);
+  if (battle.synchrony > 0) {
+    ctx.fillStyle = PALETTE.astral;
+    ctx.font = `700 13px ${FONT}`;
+    ctx.textAlign = 'center';
+    ctx.fillText(`SYNCHRONY +${battle.synchrony}`, x, y + 72);
+  }
   ctx.restore();
 
   // The potion belt: two carried infusions, Q sips the first.

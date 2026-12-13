@@ -43,6 +43,8 @@ function stageCover(ctl) {
   battle.energy = 2;
   battle.player.block = 9;
   battle.player.statuses = { vigor: 2, focus: 1 };
+  battle.synchrony = 2;
+  battle.schoolPlays = { spark: 2 };
   battle.turn = 6;
   battle.potions = ['quicksilver', 'lacquer'];
   battle.exhaust = [makeCard('blueprint', false), makeCard('lastWind', false)];
@@ -60,7 +62,7 @@ function stageCover(ctl) {
     { x: 830, y: 300, text: '-8', color: '#f2b04a', life: 0.75 },
     { x: 250, y: 470, text: '-5', color: '#e05548', life: 0.7 },
   ];
-  battle.log = ['Eclipse played — Fatigue 2.', 'Comet Fall swept both.', 'Static Choir hums a Rust.'];
+  battle.log = ['Synchrony winds to 2.', 'Eclipse played — Fatigue 2.', 'Comet Fall swept both.'];
   ctl.setScreen('battle');
 }
 
@@ -113,6 +115,7 @@ function stageBoss(ctl) {
   battle.energy = 3;
   battle.player.block = 12;
   battle.turn = 9;
+  battle.synchrony = 1;
   battle.potions = ['starWater', null];
   battle.exhaust = [makeCard('tideOfBrass', false)];
   const boss = battle.enemies[0];
