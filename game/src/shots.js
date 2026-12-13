@@ -42,7 +42,7 @@ function stageCover(ctl) {
   ];
   battle.energy = 2;
   battle.player.block = 9;
-  battle.player.statuses = { momentum: 2, overwind: 1 };
+  battle.player.statuses = { vigor: 2, focus: 1 };
   battle.turn = 6;
   battle.potions = ['quicksilver', 'lacquer'];
   battle.exhaust = [makeCard('blueprint', false), makeCard('lastWind', false)];

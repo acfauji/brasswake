@@ -10,7 +10,7 @@ import {
 // battleForRoom comes from the run: the run owns the encounter.
 import { canPlay, endTurn, checkBattleEnd, playCard } from './combat/battle.js';
 import { createInput, ACTION_END_TURN, ACTION_NEW_RUN, ACTION_SKIP, ACTION_REST, ACTION_UPGRADE, ACTION_LEAVE, ACTION_REMOVE } from './input.js';
-import { drawBattle, handCardRects, enemyAnchors } from './ui/battleview.js?b=2';
+import { drawBattle, handCardRects, enemyAnchors } from './ui/battleview.js?b=3';
 import { drawMap, drawReward, drawShop, drawRest, drawVictory, drawGameOver, drawTitle } from './ui/screens.js';
 import { drawHud } from './ui/hud.js';
 import { makeCard } from './cards/catalog.js';
@@ -426,8 +426,11 @@ const controller = {
   getRun() { return run; },
   getBattleRef() { return battle; },
 };
+window.__errs = [];
+window.addEventListener('error', (e) => window.__errs.push((e.error && e.error.stack ? e.error.stack.split('\n')[1] : String(e.message))));
 if (shot) {
   stageShot(shot, controller);
+  window.__dbg = () => ({ screen, hand: battle && battle.hand ? battle.hand.length : -1, turn: battle && battle.turn, potions: battle && battle.potions });
   // A running loop always reaches a composited frame; flag it once the first lands.
   function flagShot() {
     window.__shotReady = true;

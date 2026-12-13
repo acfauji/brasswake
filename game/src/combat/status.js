@@ -38,5 +38,5 @@ export function decayAfterTurn(statuses) {
 export function statusLabels(statuses) {
   return Object.entries(statuses)
     .filter(([, v]) => v > 0)
-    .map(([k, v]) => `${STATUS_DEFS[k].label} ${v}`);
+    .map(([k, v]) => `${(STATUS_DEFS[k] ?? { label: k }).label} ${v}`);
 }

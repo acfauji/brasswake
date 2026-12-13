@@ -7,6 +7,7 @@ import { HUD_HEIGHT } from './hud.js';
 import { CARD_W, CARD_H, drawCard, drawCardBack } from './cardface.js';
 import { intentFor } from '../combat/enemies.js';
 import { statusLabels, STATUS_DEFS } from '../combat/status.js';
+import { POTIONS } from '../relics/potions.js';
 
 const ART_STYLE = {
   cog: { hue: '#8fa8c8', shape: 'cog' },
