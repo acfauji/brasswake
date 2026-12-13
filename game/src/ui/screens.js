@@ -224,7 +224,7 @@ export function drawTitle(ctx, run) {
   ctx.textAlign = 'center';
   ctx.fillStyle = PALETTE.brassBright;
   ctx.font = `700 64px ${FONT}`;
-  ctx.fillText('ORRERY', 640, 280);
+  ctx.fillText('BRASSWAKE', 640, 280);
   ctx.fillStyle = PALETTE.text;
   ctx.font = `italic 20px ${FONT}`;
   ctx.fillText('wind the brass sky', 640, 330);

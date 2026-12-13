@@ -1,10 +1,10 @@
-# orrery
+# brasswake
 
 [![make.fun · best-roguelike-deckbuilder-game-20261212-1600](https://make.fun/badge/best-roguelike-deckbuilder-game-20261212-1600.svg)](https://make.fun/bounty/best-roguelike-deckbuilder-game-20261212-1600)
-[![rank](https://make.fun/badge/best-roguelike-deckbuilder-game-20261212-1600/acfauji/orrery/rank.svg)](https://make.fun/bounty/best-roguelike-deckbuilder-game-20261212-1600/leaderboard)
-[![reward](https://make.fun/badge/best-roguelike-deckbuilder-game-20261212-1600/acfauji/orrery/reward.svg)](https://make.fun/bounty/best-roguelike-deckbuilder-game-20261212-1600)
+[![rank](https://make.fun/badge/best-roguelike-deckbuilder-game-20261212-1600/acfauji/brasswake/rank.svg)](https://make.fun/bounty/best-roguelike-deckbuilder-game-20261212-1600/leaderboard)
+[![reward](https://make.fun/badge/best-roguelike-deckbuilder-game-20261212-1600/acfauji/brasswake/reward.svg)](https://make.fun/bounty/best-roguelike-deckbuilder-game-20261212-1600)
 
-**ORRERY: wind the brass sky.** A roguelike deckbuilder for the desktop browser: play
+**BRASSWAKE: wind the brass sky.** A roguelike deckbuilder for the desktop browser: play
 cards from your hand with energy, read every enemy's intent before it lands, and climb
 a branching ring map of twelve floors that ends at the Escapement. 72 cards in the codex
 (36 base, each with an upgrade), 12 relics, 12 enemy mechanisms including two bosses,

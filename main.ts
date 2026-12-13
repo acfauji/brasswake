@@ -1,4 +1,4 @@
-// ORRERY's entrypoint (Node 22, standard library only). It hands the game in: the
+// BRASSWAKE's entrypoint (Node 22, standard library only). It hands the game in: the
 // static game in game/, the screenshots its maker took in screenshots/, and the
 // dossier.json the judge reads, written with the vendored make.fun library.
 //

@@ -1,4 +1,4 @@
-// ORRERY — every number and colour the game uses, in one place. The playfield is a
+// BRASSWAKE — every number and colour the game uses, in one place. The playfield is a
 // fixed 1280x720 logical area scaled to the window, so no rule depends on screen size.
 
 export const VIEW = { width: 1280, height: 720 };
@@ -34,7 +34,7 @@ export const PLAYER = {
   handMax: 10,
 };
 
-/** The climb: twelve floors of the Orrery, ending at the Escapement. */
+/** The climb: twelve floors of the Brasswake, ending at the Escapement. */
 export const RUN = {
   floors: 12,
   goldStart: 60,

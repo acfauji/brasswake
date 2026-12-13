@@ -75,7 +75,7 @@ export function drawHud(ctx, run, opts = {}) {
   ctx.fillStyle = PALETTE.brassBright;
   ctx.font = `700 18px ${FONT}`;
   ctx.textAlign = 'right';
-  ctx.fillText('ORRERY', VIEW_W - 20, 28);
+  ctx.fillText('BRASSWAKE', VIEW_W - 20, 28);
   ctx.fillStyle = PALETTE.muted;
   ctx.font = `500 11px ${FONT}`;
   ctx.fillText('wind the brass sky', VIEW_W - 20, 48);

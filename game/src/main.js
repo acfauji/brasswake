@@ -1,4 +1,4 @@
-// ORRERY's screens and the wiring between them. One state machine: title, map,
+// BRASSWAKE's screens and the wiring between them. One state machine: title, map,
 // battle, reward, shop, bench, upgrade, remove, victory, defeat. Every screen reads
 // the run; every transition writes it, so the run is the single source of truth.
 
