@@ -34,11 +34,11 @@ function stageCover(ctl) {
   const battle = ctl.getBattle();
   // A hand worth reading: an attack, a block, a scorch, a draw and a finisher.
   battle.hand = [
-    makeCard('cometFall', false),
+    makeCard('polaris', false),
     makeCard('bulwark', true),
-    makeCard('gearPunch', false),
-    makeCard('oilTheWorks', false),
-    makeCard('eclipse', false),
+    makeCard('rustHammer', false),
+    makeCard('exposeCog', false),
+    makeCard('staticLance', true),
   ];
   battle.energy = 2;
   battle.player.block = 9;
@@ -51,11 +51,12 @@ function stageCover(ctl) {
   const [first, second] = battle.enemies;
   if (first) {
     first.hp = Math.max(1, Math.round(first.maxHp * 0.55));
-    first.statuses = { scorch: 3 };
+    first.statuses = { scorch: 3, exposed: 2 };
   }
   if (second) {
     second.hp = Math.max(1, Math.round(second.maxHp * 0.8));
     second.block = 6;
+    second.statuses = { weak: 1 };
   }
   battle.floats = [
     { x: 640, y: 285, text: '-8', color: '#f2b04a', life: 0.85 },

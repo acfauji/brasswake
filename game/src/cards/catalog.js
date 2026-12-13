@@ -44,6 +44,10 @@ export const CARDS = {
   chainLight: { name: 'Chain Lightning', school: 'astral', cost: 2, ops: [{ op: 'damage', v: 6 }, { op: 'damageAll', v: 3 }], text: 'Deal 6 damage, then 3 to every enemy.' },
   hourHand: { name: 'Hour Hand', school: 'astral', cost: 1, ops: [{ op: 'damage', v: 2 }, { op: 'draw', v: 1 }], text: 'Deal 2 damage. Draw 1 card.' },
   eventide: { name: 'Eventide', school: 'astral', cost: 3, ops: [{ op: 'damageAll', v: 7 }, { op: 'scorchAll', v: 5 }], text: 'Deal 7 damage and apply 5 Rust to every enemy.' },
+  rustHammer: { name: 'Rust Hammer', school: 'spark', cost: 2, ops: [{ op: 'damage', v: 8 }, { op: 'weak', v: 2 }], text: 'Deal 8 damage. Apply 2 Weak.' },
+  exposeCog: { name: 'Expose Cog', school: 'astral', cost: 1, ops: [{ op: 'exposed', v: 2 }], text: 'Apply 2 Exposed.' },
+  staticLance: { name: 'Static Lance', school: 'spark', cost: 2, ops: [{ op: 'damage', v: 5 }, { op: 'exposed', v: 1 }, { op: 'scorch', v: 3 }], text: 'Deal 5 damage. Apply 1 Exposed and 3 Rust.' },
+  windingRite: { name: 'Winding Rite', school: 'astral', cost: 1, ops: [{ op: 'block', v: 4 }, { op: 'weak', v: 1 }, { op: 'draw', v: 1 }], text: 'Gain 4 Block. Apply 1 Weak. Draw 1 card.' },
 };
 
 /** Cards the cartographer starts with: ten, four schools mixed. */

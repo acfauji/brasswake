@@ -8,6 +8,8 @@ export const STATUS_DEFS = {
   vigor: { label: 'Momentum', good: true, hint: 'the next attack deals its count more' },
   focus: { label: 'Overwind', good: true, hint: '+1 energy next turn' },
   ward: { label: 'Plating', good: true, hint: 'the next hit is shrugged off' },
+  weak: { label: 'Weak', good: false, hint: 'deals a quarter less damage' },
+  exposed: { label: 'Exposed', good: false, hint: 'takes double damage' },
 };
 
 export function newStatuses() {

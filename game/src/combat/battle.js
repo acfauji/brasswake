@@ -137,6 +137,17 @@ function applyOp(state, op, card) {
       if (target) addStatus(target.statuses, 'frail', op.v);
       break;
     }
+    case 'weak': {
+      const target = enemies[state.targetIndex] ?? enemies[0];
+      if (target) addStatus(target.statuses, 'weak', op.v);
+      break;
+    }
+    case 'exposed': {
+      const target = enemies[state.targetIndex] ?? enemies[0];
+      if (target) addStatus(target.statuses, 'exposed', op.v);
+      pushFloat(state, enemyX(state, target), 285, `Exposed ${op.v}`, '#e08fb4');
+      break;
+    }
     case 'detonate': {
       const target = enemies[state.targetIndex] ?? enemies[0];
       if (!target) return;
@@ -164,13 +175,17 @@ export function enemyX(state, enemy) {
 
 function dealToEnemy(state, enemy, raw) {
   let damage = raw + (state.synchrony ?? 0);
+  if (hasStatus(enemy.statuses, 'exposed')) damage = Math.round(damage * 2);
   if (hasStatus(enemy.statuses, 'frail')) damage = Math.round(damage * 1.5);
   const absorbed = Math.min(enemy.block, damage);
   enemy.block -= absorbed;
   const hurt = damage - absorbed;
   enemy.hp = Math.max(0, enemy.hp - hurt);
   pushFloat(state, enemyX(state, enemy), 300, hurt > 0 ? `-${hurt}` : 'Blocked', hurt > 0 ? '#f2b04a' : '#8fa8c8');
-  if (enemy.hp === 0) logEvent(state, `${enemy.name} unwound.`);
+  if (enemy.hp === 0) {
+    pushFloat(state, enemyX(state, enemy), 250, 'UNWOUND!', '#c084f2');
+    logEvent(state, `${enemy.name} unwound.`);
+  }
 }
 
 /** End the turn: the enemies act, the player's statuses tick, a new hand is drawn. */
@@ -186,6 +201,7 @@ export function endTurn(state) {
     advanceIntent(enemy);
     if (intent.kind === 'attack') {
       let damage = intent.value;
+      if (hasStatus(state.player.statuses, 'weak')) damage = Math.round(damage * 0.75);
       if (hasStatus(enemy.statuses, 'frail')) damage = Math.round(damage * 1.5);
       if (hasStatus(state.player.statuses, 'ward')) {
         state.player.statuses.ward -= 1;

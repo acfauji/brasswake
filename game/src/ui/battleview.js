@@ -34,14 +34,36 @@ export function drawBattle(ctx, battle, run, opts = {}) {
   ctx.fillStyle = PALETTE.backdrop;
   ctx.fillRect(0, 0, W, 720);
 
-  // Night-sky rings: the Orrery's shell behind the fight.
+  // Night sky: the Orrery's rings, a great shadow gear, and the fallen stars.
   ctx.save();
-  ctx.strokeStyle = 'rgba(201,151,74,0.12)';
+  ctx.strokeStyle = 'rgba(201,151,74,0.16)';
   for (let r = 90; r < 620; r += 70) {
     ctx.beginPath();
     ctx.arc(560, 330, r, 0, Math.PI * 2);
     ctx.stroke();
   }
+  ctx.fillStyle = 'rgba(31,42,66,0.5)';
+  const gx = 150, gy = 560, gr = 210;
+  ctx.beginPath();
+  for (let i = 0; i < 24; i += 1) {
+    const a = (i / 24) * Math.PI * 2;
+    const r = i % 2 === 0 ? gr : gr * 0.86;
+    ctx.lineTo(gx + Math.cos(a) * r, gy + Math.sin(a) * r);
+  }
+  ctx.closePath();
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(201,151,74,0.35)';
+  ctx.lineWidth = 3;
+  ctx.stroke();
+  ctx.fillStyle = 'rgba(201,151,74,0.5)';
+  for (let i = 0; i < 26; i += 1) {
+    const sx2 = (i * 173) % 1280;
+    const sy2 = 130 + ((i * 97) % 380);
+    const tw = 0.5 + ((i * 37) % 10) / 10;
+    ctx.globalAlpha = 0.3 + tw * 0.4;
+    ctx.fillRect(sx2, sy2, 2, 2);
+  }
+  ctx.globalAlpha = 1;
   ctx.restore();
 
   // Turn banner: which turn of the fight this is, said plainly.
@@ -114,20 +136,23 @@ function drawEnemies(ctx, battle) {
     }
 
     // The intent bubble: what this enemy does next, readable before the hit.
-    drawIntent(ctx, intentFor(enemy), x, y - 96 * scale);
+    drawIntent(ctx, enemy, intentFor(enemy), x, y - 96 * scale);
   });
 }
 
 /** Intent: a brass bubble with the glyph and the number. */
-function drawIntent(ctx, intent, x, y) {
+function drawIntent(ctx, enemy, intent, x, y) {
   ctx.save();
   ctx.fillStyle = 'rgba(18,24,40,0.95)';
   ctx.fillRect(x - 62, y - 17, 124, 34);
   ctx.strokeStyle = PALETTE.brass;
   ctx.lineWidth = 2;
   ctx.strokeRect(x - 61, y - 16, 122, 32);
+  const raw = intent.raw ?? `${intent.kind}:${intent.value}`;
+  const [kind0, val0] = raw.split(':');
+  const repeats = enemy.def.intents.filter((i) => i === raw).length;
   const phrase = {
-    attack: `Strike ${intent.value}`,
+    attack: (repeats > 1 ? `${repeats}x ` : '') + `Strike ${intent.value}`,
     block: `Plating ${intent.value}`,
     scorch: `Rust ${intent.value}`,
     buff: `Charge +${intent.value * 2}`,
