@@ -9,7 +9,7 @@ export const RELICS = {
   pendulumHeart: { name: 'Pendulum Heart', hint: 'Draw 1 extra card each turn.' },
   brassFeather: { name: 'Brass Feather', hint: 'The first attack each battle deals 4 more.' },
   cogWhistle: { name: 'Cog Whistle', hint: 'Elites grant a relic as well as gold.' },
-  starLubricant: { name: 'Star Lubricant', hint: 'Scorch you apply lasts one turn longer.' },
+  starLubricant: { name: 'Star Lubricant', hint: 'Rust you apply lasts one turn longer.' },
   quietEscapement: { name: 'Quiet Escapement', hint: 'Rest heals 6 more HP.' },
   horizonKey: { name: 'Horizon Key', hint: 'Caches hold a card as well as gold.' },
 };

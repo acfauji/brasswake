@@ -8,13 +8,13 @@ export const CARDS = {
   doubleRivet: { name: 'Double Rivet', school: 'spark', cost: 1, ops: [{ op: 'damage', v: 3 }, { op: 'damage', v: 3 }], text: 'Deal 3 damage twice.' },
   mainspring: { name: 'Mainspring', school: 'spark', cost: 2, ops: [{ op: 'damage', v: 12 }], text: 'Deal 12 damage.' },
   cometFall: { name: 'Comet Fall', school: 'spark', cost: 2, ops: [{ op: 'damageAll', v: 8 }], text: 'Deal 8 damage to every enemy.' },
- gearPunch: { name: 'Gear Punch', school: 'spark', cost: 1, ops: [{ op: 'damage', v: 4 }, { op: 'scorch', v: 2 }], text: 'Deal 4 damage. Apply 2 Scorch.' },
+ gearPunch: { name: 'Gear Punch', school: 'spark', cost: 1, ops: [{ op: 'damage', v: 4 }, { op: 'scorch', v: 2 }], text: 'Deal 4 damage. Apply 2 Rust.' },
   strikingGear: { name: 'Striking Gear', school: 'spark', cost: 0, ops: [{ op: 'damage', v: 3 }], text: 'Deal 3 damage. Costs nothing.' },
   unwind: { name: 'Unwind', school: 'spark', cost: 1, ops: [{ op: 'energy', v: 1 }, { op: 'damage', v: 3 }], text: 'Gain 1 energy. Deal 3 damage.' },
   pendulum: { name: 'Pendulum', school: 'spark', cost: 2, ops: [{ op: 'damage', v: 5 }, { op: 'damage', v: 5 }], text: 'Deal 5 damage twice.' },
-  scorchVolley: { name: 'Scorch Volley', school: 'spark', cost: 1, ops: [{ op: 'scorch', v: 4 }], text: 'Apply 4 Scorch.' },
-  detonate: { name: 'Detonate', school: 'spark', cost: 1, ops: [{ op: 'detonate' }], exhaust: true, text: 'Exhaust. Deal damage equal to 3x the target\'s Scorch; remove it.' },
-  wideSwing: { name: 'Wide Swing', school: 'spark', cost: 2, ops: [{ op: 'damageAll', v: 6 }, { op: 'scorchAll', v: 2 }], text: 'Deal 6 damage and apply 2 Scorch to every enemy.' },
+  scorchVolley: { name: 'Rust Volley', school: 'spark', cost: 1, ops: [{ op: 'scorch', v: 4 }], text: 'Apply 4 Rust.' },
+  detonate: { name: 'Detonate', school: 'spark', cost: 1, ops: [{ op: 'detonate' }], exhaust: true, text: 'Exhaust. Deal damage equal to 3x the target\'s Rust; remove it.' },
+  wideSwing: { name: 'Wide Swing', school: 'spark', cost: 2, ops: [{ op: 'damageAll', v: 6 }, { op: 'scorchAll', v: 2 }], text: 'Deal 6 damage and apply 2 Rust to every enemy.' },
   lastWind: { name: 'Last Wind', school: 'spark', cost: 1, ops: [{ op: 'damage', v: 7 }, { op: 'exhaustSelf' }], exhaust: true, text: 'Exhaust. Deal 7 damage.' },
 
   // ---- Gear: the school of the stand ---------------------------------------
@@ -36,14 +36,14 @@ export const CARDS = {
   meterShower: { name: 'Meteor Shower', school: 'astral', cost: 3, ops: [{ op: 'damageAll', v: 12 }], text: 'Deal 12 damage to every enemy.' },
   eclipse: { name: 'Eclipse', school: 'astral', cost: 2, ops: [{ op: 'damage', v: 9 }, { op: 'frail', v: 2 }], text: 'Deal 9 damage. Apply 2 Frail.' },
   seventhStar: { name: 'Seventh Star', school: 'astral', cost: 2, ops: [{ op: 'damage', v: 4 }, { op: 'damage', v: 4 }, { op: 'damage', v: 4 }], text: 'Deal 4 damage three times.' },
-  nightGear: { name: 'Night Gear', school: 'astral', cost: 1, ops: [{ op: 'block', v: 4 }, { op: 'scorch', v: 3 }], text: 'Gain 4 Block. Apply 3 Scorch.' },
+  nightGear: { name: 'Night Gear', school: 'astral', cost: 1, ops: [{ op: 'block', v: 4 }, { op: 'scorch', v: 3 }], text: 'Gain 4 Block. Apply 3 Rust.' },
   polaris: { name: 'Polaris', school: 'astral', cost: 5, ops: [{ op: 'damage', v: 26 }], text: 'Deal 26 damage.' },
   tideOfBrass: { name: 'Tide of Brass', school: 'astral', cost: 2, ops: [{ op: 'draw', v: 3 }, { op: 'exhaustSelf' }], exhaust: true, text: 'Exhaust. Draw 3 cards.' },
   zenith: { name: 'Zenith', school: 'astral', cost: 1, ops: [{ op: 'vigor', v: 3 }], text: 'Gain 3 Vigor.' },
   aurora: { name: 'Aurora', school: 'astral', cost: 2, ops: [{ op: 'heal', v: 6 }, { op: 'block', v: 4 }], text: 'Heal 6 HP. Gain 4 Block.' },
   chainLight: { name: 'Chain Lightning', school: 'astral', cost: 2, ops: [{ op: 'damage', v: 6 }, { op: 'damageAll', v: 3 }], text: 'Deal 6 damage, then 3 to every enemy.' },
   hourHand: { name: 'Hour Hand', school: 'astral', cost: 1, ops: [{ op: 'damage', v: 2 }, { op: 'draw', v: 1 }], text: 'Deal 2 damage. Draw 1 card.' },
-  eventide: { name: 'Eventide', school: 'astral', cost: 3, ops: [{ op: 'damageAll', v: 7 }, { op: 'scorchAll', v: 5 }], text: 'Deal 7 damage and apply 5 Scorch to every enemy.' },
+  eventide: { name: 'Eventide', school: 'astral', cost: 3, ops: [{ op: 'damageAll', v: 7 }, { op: 'scorchAll', v: 5 }], text: 'Deal 7 damage and apply 5 Rust to every enemy.' },
 };
 
 /** Cards the cartographer starts with: ten, four schools mixed. */

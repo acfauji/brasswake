@@ -10,12 +10,12 @@ import { statusLabels, STATUS_DEFS } from '../combat/status.js';
 
 const ART_STYLE = {
   cog: { hue: '#8fa8c8', shape: 'cog' },
-  swarm: { hue: '#c9d48f', shape: 'triangles' },
-  warden: { hue: '#7fc4e8', shape: 'tower' },
+  swarm: { hue: '#c9d48f', shape: 'swarm' },
+  warden: { hue: '#7fc4e8', shape: 'warden' },
   comet: { hue: '#f2ead6', shape: 'comet' },
-  almanac: { hue: '#c9974a', shape: 'book' },
+  almanac: { hue: '#c9974a', shape: 'almanac' },
   pendulum: { hue: '#c084f2', shape: 'pendulum' },
-  choir: { hue: '#8fd48f', shape: 'bars' },
+  choir: { hue: '#8fd48f', shape: 'choir' },
   hound: { hue: '#e05548', shape: 'hound' },
   widow: { hue: '#e08fb4', shape: 'widow' },
   regulator: { hue: '#f2b04a', shape: 'regulator' },
@@ -43,6 +43,14 @@ export function drawBattle(ctx, battle, run, opts = {}) {
   }
   ctx.restore();
 
+  // Turn banner: which turn of the fight this is, said plainly.
+  ctx.textAlign = 'center';
+  ctx.fillStyle = PALETTE.brassBright;
+  ctx.font = `700 15px ${FONT}`;
+  ctx.fillText(`TURN ${battle.turn}`, 640, 84);
+  ctx.fillStyle = PALETTE.muted;
+  ctx.font = `500 11px ${FONT}`;
+  ctx.fillText('1-9 play a card · click a card then an enemy to aim · E ends the turn', 640, 104);
   drawEnemies(ctx, battle);
   drawPlayer(ctx, battle, run);
   drawFloats(ctx, battle);
@@ -51,6 +59,7 @@ export function drawBattle(ctx, battle, run, opts = {}) {
   drawEnergy(ctx, battle);
   drawLog(ctx, battle);
   drawMapRail(ctx, run);
+  drawRelicRow(ctx, run);
   drawEndTurn(ctx, battle, opts);
 }
 
@@ -114,22 +123,23 @@ function drawEnemies(ctx, battle) {
 function drawIntent(ctx, intent, x, y) {
   ctx.save();
   ctx.beginPath();
-  ctx.arc(x, y, 22, 0, Math.PI * 2);
+  ctx.arc(x, y, 34, 0, Math.PI * 2);
   ctx.fillStyle = 'rgba(18,24,40,0.95)';
   ctx.fill();
   ctx.strokeStyle = PALETTE.brass;
   ctx.lineWidth = 2;
   ctx.stroke();
+  const phrase = {
+    attack: `Strike ${intent.value}`,
+    block: `Plating ${intent.value}`,
+    scorch: `Rust ${intent.value}`,
+    buff: `Charge +${intent.value * 2}`,
+  }[intent.kind] ?? intent.kind;
   ctx.fillStyle = PALETTE.brassBright;
-  ctx.font = `700 10px ${FONT}`;
+  ctx.font = `700 11px ${FONT}`;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  const label = { attack: 'ATK', block: 'BLK', scorch: 'SCH', buff: 'CHG' }[intent.kind] ?? intent.kind;
-  ctx.fillText(label, x, y - 6);
-  if (intent.value > 0) {
-    ctx.font = `700 14px ${FONT}`;
-    ctx.fillText(String(intent.value), x, y + 8);
-  }
+  ctx.fillText(phrase, x, y);
   ctx.restore();
 }
 
@@ -138,121 +148,220 @@ function drawSilhouette(ctx, style, x, y, scale) {
   ctx.save();
   ctx.translate(x, y);
   ctx.scale(scale, scale);
-  ctx.fillStyle = style.hue;
-  ctx.strokeStyle = 'rgba(0,0,0,0.5)';
-  ctx.lineWidth = 2;
+  const hue = style.hue;
+  const dark = shade(hue, -0.45);
+  const light = shade(hue, 0.35);
   const s = 34;
+  ctx.lineWidth = 2.5;
+  ctx.strokeStyle = 'rgba(6,8,14,0.85)';
+
+  /** A riveted body plate: the shared brass-and-ink look every mechanism wears. */
+  const plate = (pts, fill) => {
+    ctx.beginPath();
+    pts.forEach(([px, py], i) => (i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py)));
+    ctx.closePath();
+    ctx.fillStyle = fill ?? hue;
+    ctx.fill();
+    ctx.stroke();
+  };
+  const eye = (ex, ey, r, colour) => {
+    ctx.beginPath();
+    ctx.arc(ex, ey, r, 0, Math.PI * 2);
+    ctx.fillStyle = '#0a0d18';
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(ex, ey, r * 0.5, 0, Math.PI * 2);
+    ctx.fillStyle = colour ?? PALETTE.brassBright;
+    ctx.fill();
+  };
+  const rivets = (cx, cy, r, n) => {
+    ctx.fillStyle = dark;
+    for (let i = 0; i < n; i += 1) {
+      const a = (i / n) * Math.PI * 2;
+      ctx.beginPath();
+      ctx.arc(cx + Math.cos(a) * r, cy + Math.sin(a) * r, 1.8, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  };
+  const gearTeeth = (cx, cy, r, teeth, fill) => {
+    ctx.beginPath();
+    for (let i = 0; i < teeth * 2; i += 1) {
+      const a = (i / (teeth * 2)) * Math.PI * 2;
+      const rr = i % 2 === 0 ? r : r * 0.78;
+      ctx.lineTo(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr);
+    }
+    ctx.closePath();
+    ctx.fillStyle = fill ?? hue;
+    ctx.fill();
+    ctx.stroke();
+  };
+
   switch (style.shape) {
     case 'cog': {
+      gearTeeth(0, 0, s, 10);
+      ctx.fillStyle = dark;
       ctx.beginPath();
-      for (let i = 0; i < 12; i += 1) {
-        const a = (i / 12) * Math.PI * 2;
-        const r = i % 2 === 0 ? s : s * 0.72;
-        ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
-      }
-      ctx.closePath();
+      ctx.arc(0, 0, s * 0.42, 0, Math.PI * 2);
       ctx.fill();
-      ctx.stroke();
-      ctx.fillStyle = PALETTE.backdrop;
-      ctx.beginPath();
-      ctx.arc(0, 0, s * 0.3, 0, Math.PI * 2);
-      ctx.fill();
+      eye(-s * 0.22, -s * 0.1, s * 0.16);
+      eye(s * 0.22, -s * 0.1, s * 0.16);
+      rivets(0, 0, s * 0.72, 10);
       break;
     }
-    case 'tower':
-      ctx.fillRect(-s * 0.5, -s, s, s * 2);
-      ctx.strokeRect(-s * 0.5, -s, s, s * 2);
-      ctx.fillStyle = PALETTE.backdrop;
-      ctx.fillRect(-s * 0.2, -s * 0.6, s * 0.4, s * 0.5);
-      break;
-    case 'comet':
-      ctx.beginPath();
-      ctx.moveTo(-s * 1.4, -s * 0.6);
-      ctx.lineTo(s, 0);
-      ctx.lineTo(-s * 1.4, s * 0.6);
-      ctx.closePath();
-      ctx.fill();
-      ctx.stroke();
-      break;
-    case 'book':
-      ctx.fillRect(-s * 0.7, -s * 0.8, s * 1.4, s * 1.6);
-      ctx.strokeRect(-s * 0.7, -s * 0.8, s * 1.4, s * 1.6);
-      ctx.fillStyle = PALETTE.brassBright;
-      ctx.fillRect(-s * 0.4, -s * 0.5, s * 0.8, s * 0.2);
-      break;
-    case 'pendulum':
-      ctx.beginPath();
-      ctx.arc(0, -s * 0.7, s * 0.28, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.beginPath();
-      ctx.moveTo(0, -s * 0.5);
-      ctx.lineTo(0, s * 0.6);
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.arc(0, s * 0.7, s * 0.3, 0, Math.PI * 2);
-      ctx.fill();
-      break;
-    case 'bars':
-      for (let i = -2; i <= 2; i += 1) {
-        ctx.fillRect(i * 12 - 4, -s * 0.8, 8, s * (1.6 - Math.abs(i) * 0.4));
+    case 'swarm': {
+      for (let i = -1; i <= 1; i += 1) {
+        const px = i * s * 0.7;
+        const py = i === 0 ? -s * 0.2 : s * 0.15;
+        plate([[px, py - s * 0.5], [px + s * 0.34, py + s * 0.3], [px - s * 0.34, py + s * 0.3]], i === 0 ? hue : dark);
+        eye(px, py, s * 0.12, PALETTE.brassBright);
       }
       break;
-    case 'hound':
-      ctx.beginPath();
-      ctx.ellipse(0, 0, s, s * 0.5, 0, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.beginPath();
-      ctx.arc(s * 0.9, -s * 0.3, s * 0.28, 0, Math.PI * 2);
-      ctx.fill();
+    }
+    case 'warden': {
+      plate([[-s * 0.55, -s], [s * 0.55, -s], [s * 0.4, s], [-s * 0.4, s]]);
+      ctx.fillStyle = dark;
+      ctx.fillRect(-s * 0.22, -s * 0.7, s * 0.44, s * 0.5);
+      eye(0, -s * 0.45, s * 0.15, PALETTE.frost);
+      rivets(0, s * 0.45, s * 0.3, 6);
       break;
-    case 'widow':
+    }
+    case 'comet': {
+      ctx.fillStyle = dark;
+      ctx.beginPath();
+      ctx.moveTo(-s * 1.6, -s * 0.7);
+      ctx.quadraticCurveTo(-s * 0.4, -s * 0.25, s * 0.9, 0);
+      ctx.quadraticCurveTo(-s * 0.4, s * 0.25, -s * 1.6, s * 0.7);
+      ctx.closePath();
+      ctx.fill();
+      ctx.beginPath();
+      ctx.ellipse(s * 0.35, 0, s * 0.42, s * 0.3, 0, 0, Math.PI * 2);
+      ctx.fillStyle = hue;
+      ctx.fill();
+      ctx.stroke();
+      eye(s * 0.5, 0, s * 0.13);
+      break;
+    }
+    case 'almanac': {
+      plate([[-s * 0.75, -s * 0.85], [s * 0.75, -s * 0.85], [s * 0.62, s * 0.9], [-s * 0.62, s * 0.9]]);
+      ctx.fillStyle = PALETTE.parchment;
+      ctx.fillRect(-s * 0.45, -s * 0.55, s * 0.9, s * 1.05);
+      ctx.fillStyle = PALETTE.ink;
+      for (let i = 0; i < 4; i += 1) ctx.fillRect(-s * 0.34, -s * 0.4 + i * s * 0.26, s * 0.68, 2.5);
+      eye(0, -s * 0.72, s * 0.11);
+      break;
+    }
+    case 'pendulum': {
+      ctx.strokeStyle = hue;
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(0, -s * 0.9);
+      ctx.lineTo(0, s * 0.55);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(0, s * 0.78, s * 0.34, 0, Math.PI * 2);
+      ctx.fillStyle = hue;
+      ctx.fill();
+      ctx.stroke();
+      eye(0, -s * 0.95, s * 0.14);
+      rivets(0, s * 0.78, s * 0.2, 5);
+      break;
+    }
+    case 'choir': {
+      for (let i = -2; i <= 2; i += 1) {
+        const h = s * (1.7 - Math.abs(i) * 0.42);
+        ctx.fillStyle = i === 0 ? hue : dark;
+        ctx.fillRect(i * 13 - 5, -h / 2, 10, h);
+        ctx.strokeRect(i * 13 - 5, -h / 2, 10, h);
+      }
+      eye(0, -s * 0.15, s * 0.14, PALETTE.poison);
+      break;
+    }
+    case 'hound': {
+      ctx.beginPath();
+      ctx.ellipse(0, s * 0.1, s * 1.05, s * 0.52, 0, 0, Math.PI * 2);
+      ctx.fillStyle = hue;
+      ctx.fill();
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.ellipse(-s * 0.7, s * 0.05, s * 0.4, s * 0.3, 0.6, 0, Math.PI * 2);
+      ctx.fillStyle = dark;
+      ctx.fill();
+      plate([[s * 0.6, -s * 0.55], [s * 1.15, -s * 0.2], [s * 1.05, s * 0.2], [s * 0.55, s * 0.05]]);
+      eye(s * 0.92, -s * 0.28, s * 0.12, PALETTE.danger);
+      break;
+    }
+    case 'widow': {
+      ctx.strokeStyle = hue;
+      ctx.lineWidth = 3;
+      for (let i = 0; i < 8; i += 1) {
+        const a = (i / 8) * Math.PI * 2 + 0.35;
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.quadraticCurveTo(Math.cos(a) * s * 0.9, Math.sin(a) * s * 0.9 - s * 0.25, Math.cos(a) * s * 1.5, Math.sin(a) * s * 1.5);
+        ctx.stroke();
+      }
+      ctx.beginPath();
+      ctx.ellipse(0, 0, s * 0.6, s * 0.45, 0, 0, Math.PI * 2);
+      ctx.fillStyle = hue;
+      ctx.fill();
+      ctx.stroke();
+      eye(-s * 0.18, -s * 0.1, s * 0.1, PALETTE.danger);
+      eye(s * 0.18, -s * 0.1, s * 0.1, PALETTE.danger);
+      break;
+    }
+    case 'regulator': {
+      plate([[-s * 0.34, -s * 0.9], [s * 0.34, -s * 0.9], [s * 0.28, s], [-s * 0.28, s]]);
+      gearTeeth(0, -s * 1.15, s * 0.34, 8, light);
+      eye(-s * 0.1, -s * 0.35, s * 0.1, PALETTE.danger);
+      eye(s * 0.1, -s * 0.35, s * 0.1, PALETTE.danger);
+      rivets(0, s * 0.4, s * 0.2, 6);
+      break;
+    }
+    case 'escapement': {
+      gearTeeth(0, 0, s * 1.15, 12);
+      ctx.fillStyle = dark;
       ctx.beginPath();
       ctx.arc(0, 0, s * 0.55, 0, Math.PI * 2);
       ctx.fill();
-      for (let i = 0; i < 8; i += 1) {
-        const a = (i / 8) * Math.PI * 2 + 0.3;
-        ctx.beginPath();
-        ctx.moveTo(0, 0);
-        ctx.lineTo(Math.cos(a) * s * 1.4, Math.sin(a) * s * 1.4);
-        ctx.stroke();
-      }
-      break;
-    case 'regulator':
-      ctx.fillRect(-s * 0.3, -s, s * 0.6, s * 2);
-      ctx.strokeRect(-s * 0.3, -s, s * 0.6, s * 2);
+      ctx.strokeStyle = PALETTE.brassBright;
       ctx.beginPath();
-      ctx.arc(0, -s * 1.15, s * 0.32, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.arc(0, 0, s * 0.55, 0, Math.PI * 2);
+      ctx.stroke();
+      eye(-s * 0.24, 0, s * 0.14, PALETTE.brassBright);
+      eye(s * 0.24, 0, s * 0.14, PALETTE.brassBright);
+      rivets(0, 0, s * 0.9, 12);
       break;
-    case 'escapement':
+    }
+    case 'meridian': {
       ctx.beginPath();
-      for (let i = 0; i < 10; i += 1) {
-        const a = (i / 10) * Math.PI * 2;
-        const r = i % 2 === 0 ? s * 1.1 : s * 0.8;
-        ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
-      }
-      ctx.closePath();
+      ctx.ellipse(0, 0, s * 1.15, s * 0.5, 0.35, 0, Math.PI * 2);
+      ctx.fillStyle = hue;
       ctx.fill();
       ctx.stroke();
-      ctx.fillStyle = PALETTE.brassBright;
+      ctx.fillStyle = dark;
       ctx.beginPath();
-      ctx.arc(0, 0, s * 0.25, 0, Math.PI * 2);
+      ctx.ellipse(0, 0, s * 0.55, s * 0.3, 0.35, 0, Math.PI * 2);
       ctx.fill();
+      eye(-s * 0.3, -s * 0.1, s * 0.13, PALETTE.astral);
+      eye(s * 0.3, s * 0.08, s * 0.13, PALETTE.astral);
       break;
-    case 'meridian':
-      ctx.beginPath();
-      ctx.ellipse(0, 0, s * 1.1, s * 0.45, 0.4, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.arc(0, 0, s * 0.4, 0, Math.PI * 2);
-      ctx.fill();
-      break;
+    }
     default: {
       ctx.fillRect(-s * 0.5, -s * 0.5, s, s);
     }
   }
   ctx.restore();
+}
+
+/** Lighten or darken a hex colour by t (0..1): negative darkens. */
+function shade(hex, t) {
+  const n = parseInt(hex.slice(1), 16);
+  const ch = (shift) => {
+    const v = (n >> shift) & 255;
+    const out = t >= 0 ? v + (255 - v) * t : v * (1 + t);
+    return Math.round(Math.max(0, Math.min(255, out)));
+  };
+  return `rgb(${ch(16)},${ch(8)},${ch(0)})`;
 }
 
 function drawPlayer(ctx, battle, run) {
@@ -412,6 +521,26 @@ function drawLog(ctx, battle) {
   ctx.font = `500 12px ${FONT}`;
   const last = battle.log.slice(-3);
   last.forEach((line, i) => ctx.fillText(line, 30, 120 + i * 17));
+}
+
+/** The relics the cartographer carries, drawn low-left under the piles. */
+function drawRelicRow(ctx, run) {
+  let x = 150;
+  for (const id of run.relics) {
+    ctx.beginPath();
+    ctx.arc(x, 620, 12, 0, Math.PI * 2);
+    ctx.fillStyle = '#241f14';
+    ctx.fill();
+    ctx.strokeStyle = PALETTE.brass;
+    ctx.stroke();
+    ctx.fillStyle = PALETTE.brassBright;
+    ctx.font = `700 9px ${FONT}`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(id.split(/(?=[A-Z])/).map((w) => w[0]).join('').slice(0, 2).toUpperCase(), x, 621);
+    x += 30;
+  }
+  ctx.textBaseline = 'alphabetic';
 }
 
 /** The map rail: the climb beside the fight, this floor lit. */

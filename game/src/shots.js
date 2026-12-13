@@ -115,6 +115,6 @@ function stageBoss(ctl) {
     { x: 780, y: 280, text: '-14', color: '#f2b04a', life: 0.9 },
     { x: 250, y: 470, text: 'Warded', color: '#7fc4e8', life: 0.6 },
   ];
-  battle.log = ['Polaris played.', 'The Escapement winds up.', 'Scorch burns.'];
+  battle.log = ['Polaris played.', 'The Escapement winds up.', 'Rust eats.'];
   ctl.setScreen('battle');
 }

@@ -10,7 +10,7 @@ import {
 // battleForRoom comes from the run: the run owns the encounter.
 import { canPlay, endTurn, checkBattleEnd, playCard } from './combat/battle.js';
 import { createInput, ACTION_END_TURN, ACTION_NEW_RUN, ACTION_SKIP, ACTION_REST, ACTION_UPGRADE, ACTION_LEAVE, ACTION_REMOVE } from './input.js';
-import { drawBattle, handCardRects, enemyAnchors } from './ui/battleview.js';
+import { drawBattle, handCardRects, enemyAnchors } from './ui/battleview.js?b=2';
 import { drawMap, drawReward, drawShop, drawRest, drawVictory, drawGameOver, drawTitle } from './ui/screens.js';
 import { drawHud } from './ui/hud.js';
 import { makeCard } from './cards/catalog.js';

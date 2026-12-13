@@ -1,13 +1,13 @@
-// Statuses: the small clocks that make plans matter. Scorch burns at the start of
+// Statuses: the small clocks that make plans matter. Rust eats at the start of
 // the owner's turn, Frail raises the damage the owner takes, Vigor raises the next
 // attack the owner makes, Focus pays an extra energy next turn, Ward blocks a hit.
 
 export const STATUS_DEFS = {
-  scorch: { label: 'Scorch', good: false, hint: 'burns for its count at the turn\'s start, then falls by one' },
-  frail: { label: 'Frail', good: false, hint: 'takes half again as much damage' },
-  vigor: { label: 'Vigor', good: true, hint: 'next attack deals its count more' },
-  focus: { label: 'Focus', good: true, hint: '+1 energy next turn' },
-  ward: { label: 'Ward', good: true, hint: 'the next hit is shrugged off' },
+  scorch: { label: 'Rust', good: false, hint: 'eats its count at the turn\'s start, then falls by one' },
+  frail: { label: 'Fatigue', good: false, hint: 'takes half again as much damage' },
+  vigor: { label: 'Momentum', good: true, hint: 'the next attack deals its count more' },
+  focus: { label: 'Overwind', good: true, hint: '+1 energy next turn' },
+  ward: { label: 'Plating', good: true, hint: 'the next hit is shrugged off' },
 };
 
 export function newStatuses() {
@@ -27,7 +27,7 @@ export function statusCount(statuses, key) {
   return statuses[key] ?? 0;
 }
 
-/** Scorch ticks down by one after it burns; the others persist until spent. */
+/** Rust ticks down by one after it burns; the others persist until spent. */
 export function decayAfterTurn(statuses) {
   if (statuses.scorch) {
     statuses.scorch = Math.max(0, statuses.scorch - 1);

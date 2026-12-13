@@ -115,7 +115,7 @@ function applyOp(state, op, card) {
       const target = enemies[state.targetIndex] ?? enemies[0];
       if (target) {
         addStatus(target.statuses, 'scorch', op.v);
-        pushFloat(state, enemyX(state, target), 300, `Scorch ${op.v}`, '#f2b04a');
+        pushFloat(state, enemyX(state, target), 300, `Rust ${op.v}`, '#f2b04a');
       }
       break;
     }
@@ -194,7 +194,7 @@ export function endTurn(state) {
       pushFloat(state, enemyX(state, enemy), 300, `+${intent.value}`, '#8fa8c8');
     } else if (intent.kind === 'scorch') {
       addStatus(state.player.statuses, 'scorch', intent.value);
-      pushFloat(state, 240, 470, `Scorch ${intent.value}`, '#f2b04a');
+      pushFloat(state, 240, 470, `Rust ${intent.value}`, '#f2b04a');
     } else if (intent.kind === 'buff') {
       enemy.block += intent.value * 2;
       pushFloat(state, enemyX(state, enemy), 300, 'Charged', '#c084f2');
@@ -205,7 +205,7 @@ export function endTurn(state) {
   const scorch = statusCount(state.player.statuses, 'scorch');
   if (scorch > 0) {
     state.player.hp = Math.max(0, state.player.hp - scorch);
-    pushFloat(state, 240, 520, `-${scorch} Scorch`, '#f2b04a');
+    pushFloat(state, 240, 520, `-${scorch} Rust`, '#f2b04a');
   }
   decayAfterTurn(state.player.statuses);
   for (const enemy of state.enemies) decayAfterTurn(enemy.statuses);
