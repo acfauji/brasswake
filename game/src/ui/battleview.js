@@ -5,7 +5,7 @@
 import { FONT, PALETTE } from '../config.js';
 import { HUD_HEIGHT } from './hud.js';
 import { CARD_W, CARD_H, drawCard, drawCardBack } from './cardface.js';
-import { intentFor, } from '../combat/enemies.js';
+import { intentFor } from '../combat/enemies.js';
 import { statusLabels, STATUS_DEFS } from '../combat/status.js';
 
 const ART_STYLE = {
@@ -32,6 +32,15 @@ export function drawBattle(ctx, battle, run, opts = {}) {
   const W = 1280;
   ctx.fillStyle = PALETTE.backdrop;
   ctx.fillRect(0, 0, W, 720);
+
+  // The run chip: gold and floor, visible in the fight too.
+  ctx.textAlign = 'left';
+  ctx.fillStyle = PALETTE.brassBright;
+  ctx.font = `700 14px ${FONT}`;
+  ctx.fillText(`${run.gold} gold · floor ${run.floor + 1}/12`, 30, 90);
+  ctx.fillStyle = PALETTE.muted;
+  ctx.font = `500 11px ${FONT}`;
+  ctx.fillText(`deck ${run.deck.length} cards · D to view`, 30, 110);
 
   // Night-sky rings: the Orrery's shell behind the fight.
   ctx.save();
@@ -106,13 +115,19 @@ function drawEnemies(ctx, battle) {
       ctx.fillText(`⛨ ${enemy.block}`, x, y + 118);
     }
 
-    // Statuses.
-    const labels = statusLabels(enemy.statuses);
-    if (labels.length) {
-      ctx.fillStyle = PALETTE.muted;
-      ctx.font = `500 11px ${FONT}`;
-      ctx.fillText(labels.join(' · '), x, y + 136);
-    }
+    // Statuses as chips: coloured, counted, readable at a glance.
+    const chips = Object.entries(enemy.statuses).filter(([, v]) => v > 0);
+    chips.forEach(([key, value], ci) => {
+      const cx = x - (chips.length - 1) * 34 + ci * 68;
+      ctx.fillStyle = PALETTE.panel;
+      ctx.fillRect(cx - 32, y + 128, 64, 20);
+      ctx.strokeStyle = STATUS_DEFS[key]?.good ? PALETTE.good : PALETTE.danger;
+      ctx.strokeRect(cx - 31.5, y + 128.5, 63, 19);
+      ctx.fillStyle = PALETTE.text;
+      ctx.font = `700 11px ${FONT}`;
+      ctx.textAlign = 'center';
+      ctx.fillText(`${STATUS_DEFS[key]?.label ?? key} ${value}`, cx, y + 141);
+    });
 
     // The intent bubble: what this enemy does next, readable before the hit.
     drawIntent(ctx, intentFor(enemy), x, y - 96 * scale);

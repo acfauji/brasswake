@@ -4,16 +4,16 @@
 export const VIEW = { width: 1280, height: 720 };
 
 export const PALETTE = {
-  backdrop: '#0a0d18',        // deep indigo night
-  panel: '#121828',
-  panelEdge: '#3a2f1c',       // brass edge
+  backdrop: '#131b2e',        // deep indigo night
+  panel: '#1c2540',
+  panelEdge: '#6b5628',       // brass edge
   brass: '#c9974a',
   brassBright: '#f0c070',
-  parchment: '#e8dcc0',
+  parchment: '#f2e8d0',
   parchmentDim: '#b8a888',
   ink: '#1a1408',
   text: '#f2ead6',
-  muted: '#9a8f76',
+  muted: '#c2b492',
   danger: '#e05548',
   poison: '#8fd48f',
   frost: '#7fc4e8',

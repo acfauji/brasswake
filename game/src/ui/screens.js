@@ -26,8 +26,8 @@ export function drawMap(ctx, run, opts = {}) {
         const target = map.floors[f + 1][e];
         const ax = x0 + ((x1 - x0) * node.index) / Math.max(1, map.floors[f].length - 1 || 1);
         const bx = x0 + ((x1 - x0) * target.index) / Math.max(1, map.floors[f + 1].length - 1 || 1);
-        ctx.strokeStyle = 'rgba(201,151,74,0.35)';
-        ctx.lineWidth = 2;
+        ctx.strokeStyle = 'rgba(201,151,74,0.6)';
+        ctx.lineWidth = 3.5;
         ctx.beginPath();
         ctx.moveTo(ax, rowY(f));
         ctx.lineTo(bx, rowY(f + 1));
@@ -57,8 +57,8 @@ export function drawMap(ctx, run, opts = {}) {
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillText(glyphFor(node.type), x, y - 1);
-      ctx.font = `500 10px ${FONT}`;
-      ctx.fillText(kind.label, x, y + 34);
+      ctx.font = `600 11px ${FONT}`;
+      ctx.fillText(kind.label, x, y + 36);
 
       // The visited tick.
       if (run.visited.includes(`${f}:${i}`)) {
