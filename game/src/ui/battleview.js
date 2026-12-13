@@ -458,7 +458,7 @@ function drawFloats(ctx, battle) {
 export function handCardRects(battle) {
   const n = battle.hand.length;
   if (n === 0) return [];
-  const spread = Math.min(860, n * 120);
+  const spread = Math.min(920, n * 140);
   const startX = 665 - spread / 2;
   return battle.hand.map((_, i) => {
     const x = startX + i * (spread / Math.max(1, n - 1)) - (n === 1 ? CARD_W / 2 : 0);

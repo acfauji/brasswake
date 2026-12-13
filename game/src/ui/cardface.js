@@ -7,8 +7,8 @@ import { rarityOf } from '../cards/catalog.js';
 
 const RARITY_GEM = { common: '#9aa8b8', rare: '#4a8fe0', legendary: '#e0a83a' };
 
-export const CARD_W = 150;
-export const CARD_H = 200;
+export const CARD_W = 170;
+export const CARD_H = 226;
 
 /** One card centred on x (its left edge) with its bottom at y. */
 export function drawCard(ctx, card, x, y, opts = {}) {
@@ -55,7 +55,7 @@ export function drawCard(ctx, card, x, y, opts = {}) {
 
   // Name.
   ctx.fillStyle = PALETTE.ink;
-  ctx.font = `700 ${card.name.length > 14 ? 12 : 14}px ${FONT}`;
+  ctx.font = `700 ${card.name.length > 14 ? 13 : 15}px ${FONT}`;
   ctx.textAlign = 'left';
   ctx.textBaseline = 'alphabetic';
   ctx.fillText(wrap(ctx, card.name, w - 34)[0], x + 38, top + 25);
@@ -66,7 +66,7 @@ export function drawCard(ctx, card, x, y, opts = {}) {
   ctx.fillText(`${school.label}${card.exhaust ? ' · Exhaust' : ''}`, x + 10, top + h - 34);
 
   // Text, wrapped, with the game's keywords in their own colours.
-  ctx.font = `600 12px ${FONT}`;
+  ctx.font = `600 13px ${FONT}`;
   const lines = wrap(ctx, card.text, w - 20);
   const KEYWORDS = { Rust: '#a05a28', Block: '#3f6182', Momentum: '#a05a28', Fatigue: '#7a6a4a', Overwind: '#7a5aa0', Plating: '#3f6182', Exhaust: '#7a6a4a' };
   lines.forEach((line, i) => {
@@ -75,7 +75,7 @@ export function drawCard(ctx, card, x, y, opts = {}) {
       const clean = word.replace(/[^A-Za-z]/g, '');
       const colour = KEYWORDS[clean];
       ctx.fillStyle = colour ?? PALETTE.ink;
-      ctx.fillText(word, cx0, top + 52 + i * 15);
+      ctx.fillText(word, cx0, top + 58 + i * 16);
       cx0 += ctx.measureText(word + ' ').width;
     }
   });

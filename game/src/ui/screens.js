@@ -44,7 +44,7 @@ export function drawMap(ctx, run, opts = {}) {
       const reachable = f === run.floor;
       const kind = ROOM_TYPES[node.type];
       ctx.beginPath();
-      ctx.arc(x, y, current ? 26 : 20, 0, Math.PI * 2);
+      ctx.arc(x, y, current ? 30 : 24, 0, Math.PI * 2);
       ctx.fillStyle = node.type === 'boss' ? '#241f14' : PALETTE.panel;
       ctx.fill();
       ctx.strokeStyle = current ? PALETTE.brassBright : reachable ? PALETTE.brass : 'rgba(201,151,74,0.4)';
@@ -53,12 +53,12 @@ export function drawMap(ctx, run, opts = {}) {
 
       // The room's glyph and label.
       ctx.fillStyle = current ? PALETTE.brassBright : PALETTE.muted;
-      ctx.font = `700 ${current ? 15 : 13}px ${FONT}`;
+      ctx.font = `700 ${current ? 18 : 15}px ${FONT}`;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillText(glyphFor(node.type), x, y - 1);
-      ctx.font = `600 11px ${FONT}`;
-      ctx.fillText(kind.label, x, y + 36);
+      ctx.font = `600 12px ${FONT}`;
+      ctx.fillText(kind.label, x, y + 40);
 
       // The visited tick.
       if (run.visited.includes(`${f}:${i}`)) {
