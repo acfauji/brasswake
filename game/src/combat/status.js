@@ -1,0 +1,42 @@
+// Statuses: the small clocks that make plans matter. Scorch burns at the start of
+// the owner's turn, Frail raises the damage the owner takes, Vigor raises the next
+// attack the owner makes, Focus pays an extra energy next turn, Ward blocks a hit.
+
+export const STATUS_DEFS = {
+  scorch: { label: 'Scorch', good: false, hint: 'burns for its count at the turn\'s start, then falls by one' },
+  frail: { label: 'Frail', good: false, hint: 'takes half again as much damage' },
+  vigor: { label: 'Vigor', good: true, hint: 'next attack deals its count more' },
+  focus: { label: 'Focus', good: true, hint: '+1 energy next turn' },
+  ward: { label: 'Ward', good: true, hint: 'the next hit is shrugged off' },
+};
+
+export function newStatuses() {
+  return {};
+}
+
+export function addStatus(statuses, key, value) {
+  if (!STATUS_DEFS[key] || value <= 0) return;
+  statuses[key] = (statuses[key] ?? 0) + value;
+}
+
+export function hasStatus(statuses, key) {
+  return (statuses[key] ?? 0) > 0;
+}
+
+export function statusCount(statuses, key) {
+  return statuses[key] ?? 0;
+}
+
+/** Scorch ticks down by one after it burns; the others persist until spent. */
+export function decayAfterTurn(statuses) {
+  if (statuses.scorch) {
+    statuses.scorch = Math.max(0, statuses.scorch - 1);
+    if (statuses.scorch === 0) delete statuses.scorch;
+  }
+}
+
+export function statusLabels(statuses) {
+  return Object.entries(statuses)
+    .filter(([, v]) => v > 0)
+    .map(([k, v]) => `${STATUS_DEFS[k].label} ${v}`);
+}
